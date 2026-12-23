@@ -265,3 +265,58 @@ tests:
               secretKeyRef:
                 name: RELEASE-NAME-vaultwarden
                 key: sso-client-secret
+
+  - it: should use /alive for probes by default
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].livenessProbe.httpGet.path
+          value: /alive
+      - equal:
+          path: spec.template.spec.containers[0].readinessProbe.httpGet.path
+          value: /alive
+
+  - it: should use /alive for probes when domain has no sub-path
+    set:
+      vaultwarden.domain: https://vault.example.com
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].livenessProbe.httpGet.path
+          value: /alive
+      - equal:
+          path: spec.template.spec.containers[0].readinessProbe.httpGet.path
+          value: /alive
+
+  - it: should prefix probe path with the domain sub-path
+    set:
+      vaultwarden.domain: https://example.com/vault
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].livenessProbe.httpGet.path
+          value: /vault/alive
+      - equal:
+          path: spec.template.spec.containers[0].readinessProbe.httpGet.path
+          value: /vault/alive
+
+  - it: should handle a trailing slash in the domain sub-path
+    set:
+      vaultwarden.domain: https://example.com/vault/
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].livenessProbe.httpGet.path
+          value: /vault/alive
+      - equal:
+          path: spec.template.spec.containers[0].readinessProbe.httpGet.path
+          value: /vault/alive
+
+  - it: should keep custom probe options alongside the /alive path
+    set:
+      probes:
+        liveness:
+          timeoutSeconds: 5
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].livenessProbe.httpGet.path
+          value: /alive
+      - equal:
+          path: spec.template.spec.containers[0].livenessProbe.timeoutSeconds
+          value: 5

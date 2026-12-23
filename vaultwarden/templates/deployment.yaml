@@ -383,14 +383,14 @@ spec:
               protocol: TCP
           livenessProbe:
             httpGet:
-              path: {{ include "vaultwarden.domainSubPath" . }}
+              path: {{ include "vaultwarden.domainSubPath" . | trimSuffix "/" }}/alive
               port: http
             {{- if .Values.probes.liveness }}
             {{- toYaml .Values.probes.liveness | nindent 12 }}
             {{- end }}
           readinessProbe:
             httpGet:
-              path: {{ include "vaultwarden.domainSubPath" . }}
+              path: {{ include "vaultwarden.domainSubPath" . | trimSuffix "/" }}/alive
               port: http
             {{- if .Values.probes.readiness }}
             {{- toYaml .Values.probes.readiness | nindent 12 }}
