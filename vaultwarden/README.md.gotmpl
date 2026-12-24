@@ -33,6 +33,16 @@ See the configuration section below to customize the deployment.
 
 ## Upgrade Notes
 
+### From 1.4 to 1.5
+
+The chart now deploys Vaultwarden 1.38.0, which is required by Bitwarden clients 2026.12.0 and newer. Accounts created on 1.38.0, and accounts upgraded to the new V2 encryption, can't log in from clients older than 2026.10.1.
+
+The default for `vaultwarden.icons.redirectCode` changed from 302 to 307 to match Vaultwarden's own default, because the Android app doesn't follow a 302 for icons. It only applies when `vaultwarden.icons.service` isn't `internal`. Set it back to 302 to keep the old behaviour.
+
+Vaultwarden 1.38.0 requires the Single Organization policy to be on before an organization can turn on the Account Recovery policy, to match Bitwarden. The new `vaultwarden.orgRequireSingleOrgForRecovery` value controls this and defaults to `true`. Set it to `false` to keep the old behaviour.
+
+New values `vaultwarden.orgGroups` and `vaultwarden.orgCustomRoles` turn on organization groups and the experimental Custom member role. If you set `ORG_GROUPS_ENABLED`, `EXPERIMENTAL_CUSTOM_ROLES` or `ENFORCE_SINGLE_ORG_WITH_RESET_PW_POLICY` in `vaultwarden.extraEnv`, move them to these values, since the chart now sets those variables itself.
+
 ### From 1.1 to 1.2
 
 Dropped support for Ingress on Kubernetes versions 1.18 or older. [More details](https://kubernetes.io/docs/reference/using-api/deprecation-guide/#ingressclass-v122). Since Vaultwarden 1.29, WebSockets no longer uses separate port, support for that has been removed as well.
