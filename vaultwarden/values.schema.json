@@ -459,8 +459,14 @@
                             "type": "boolean"
                         },
                         "redirectCode": {
-                            "description": "HTTP redirect code for external icon service",
-                            "type": "integer"
+                            "description": "HTTP redirect code for external icon service. 301, 302, 307 or 308",
+                            "type": "integer",
+                            "enum": [
+                                301,
+                                302,
+                                307,
+                                308
+                            ]
                         },
                         "service": {
                             "description": "Icon download service @default internal @enum internal;bitwarden;duckduckgo;google",
@@ -516,6 +522,18 @@
                 "orgEventsRetention": {
                     "description": "Organization event retention in days. Empty to not delete",
                     "type": "string"
+                },
+                "orgGroups": {
+                    "description": "Enable organization groups",
+                    "type": "boolean"
+                },
+                "orgCustomRoles": {
+                    "description": "Enable the Custom member role with granular permissions for organizations (experimental)",
+                    "type": "boolean"
+                },
+                "orgRequireSingleOrgForRecovery": {
+                    "description": "Require the Single Organization policy before an organization can enable the Account Recovery policy",
+                    "type": "boolean"
                 },
                 "passwordHintsAllowed": {
                     "description": "Allow users to set password hints",

@@ -2,8 +2,8 @@ apiVersion: v2
 name: vaultwarden
 description: Unofficial Bitwarden compatible server written in Rust
 type: application
-version: 1.4.2
-appVersion: 1.37.2
+version: 1.5.0
+appVersion: 1.38.0
 icon: https://raw.githubusercontent.com/dani-garcia/vaultwarden/main/resources/vaultwarden-icon.svg
 home: https://github.com/dani-garcia/vaultwarden
 keywords:
@@ -16,3 +16,22 @@ sources:
 maintainers:
   - name: Silvio Gissi
     email: silvio@gissilabs.com
+annotations:
+  artifacthub.io/containsSecurityUpdates: "true"
+  artifacthub.io/changes: |
+    - kind: changed
+      description: Update Vaultwarden to 1.38.0, required by Bitwarden clients 2026.12.0 and newer
+      links:
+        - name: Vaultwarden 1.38.0 release notes
+          url: https://github.com/dani-garcia/vaultwarden/releases/tag/1.38.0
+    - kind: security
+      description: Vaultwarden 1.38.0 fixes two security advisories (admin panel role changes, account recovery enrollment)
+    - kind: changed
+      description: Default icon redirect code changed from 302 to 307 to match Vaultwarden
+    - kind: added
+      description: Organization settings for groups, experimental custom roles and the Single Organization requirement for account recovery
+    - kind: fixed
+      description: Liveness and readiness probes use the /alive endpoint
+      links:
+        - name: Pull request 84
+          url: https://github.com/gissilabs/charts/pull/84

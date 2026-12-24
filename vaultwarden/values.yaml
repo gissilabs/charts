@@ -68,6 +68,12 @@ vaultwarden:
   orgEvents: false
   # -- Organization event retention in days. Empty to not delete
   orgEventsRetention: ""
+  # -- Enable organization groups
+  orgGroups: false
+  # -- Enable the Custom member role with granular permissions for organizations (experimental)
+  orgCustomRoles: false
+  # -- Require the Single Organization policy before an organization can enable the Account Recovery policy
+  orgRequireSingleOrgForRecovery: true
   # -- Allow users to change their email
   emailChangeAllowed: true
   # -- Prefer IPv6 (AAAA) DNS resolving over IPv4. Useful in IPv6-only environments
@@ -165,8 +171,8 @@ vaultwarden:
     cache: "2592000"
     # -- Cache TTL for failed icon lookups in seconds (0 = no purging)
     cacheFailed: "259200"
-    # -- HTTP redirect code for external icon service
-    redirectCode: 302
+    # -- HTTP redirect code for external icon service. 301, 302, 307 or 308
+    redirectCode: 307 # @schema enum: [301, 302, 307, 308]
 
   # -- Push notifications configuration
   push:

@@ -1,6 +1,6 @@
 # Gissilabs Helm Charts - vaultwarden
 
-![Version: 1.4.2](https://img.shields.io/badge/Version-1.4.2-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 1.37.2](https://img.shields.io/badge/AppVersion-1.37.2-informational?style=flat-square)
+![Version: 1.5.0](https://img.shields.io/badge/Version-1.5.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 1.38.0](https://img.shields.io/badge/AppVersion-1.38.0-informational?style=flat-square)
 
 Unofficial Bitwarden compatible server written in Rust
 
@@ -36,6 +36,16 @@ helm install myvaultwarden gissilabs/vaultwarden
 See the configuration section below to customize the deployment.
 
 ## Upgrade Notes
+
+### From 1.4 to 1.5
+
+The chart now deploys Vaultwarden 1.38.0, which is required by Bitwarden clients 2026.12.0 and newer. Accounts created on 1.38.0, and accounts upgraded to the new V2 encryption, can't log in from clients older than 2026.10.1.
+
+The default for `vaultwarden.icons.redirectCode` changed from 302 to 307 to match Vaultwarden's own default, because the Android app doesn't follow a 302 for icons. It only applies when `vaultwarden.icons.service` isn't `internal`. Set it back to 302 to keep the old behaviour.
+
+Vaultwarden 1.38.0 requires the Single Organization policy to be on before an organization can turn on the Account Recovery policy, to match Bitwarden. The new `vaultwarden.orgRequireSingleOrgForRecovery` value controls this and defaults to `true`. Set it to `false` to keep the old behaviour.
+
+New values `vaultwarden.orgGroups` and `vaultwarden.orgCustomRoles` turn on organization groups and the experimental Custom member role. If you set `ORG_GROUPS_ENABLED`, `EXPERIMENTAL_CUSTOM_ROLES` or `ENFORCE_SINGLE_ORG_WITH_RESET_PW_POLICY` in `vaultwarden.extraEnv`, move them to these values, since the chart now sets those variables itself.
 
 ### From 1.1 to 1.2
 
@@ -142,15 +152,18 @@ The default value for Embed Images on email option changed from false to true.
 | vaultwarden.icons.cache | string | `"2592000"` | Cache TTL for icons in seconds (0 = no purging) |
 | vaultwarden.icons.cacheFailed | string | `"259200"` | Cache TTL for failed icon lookups in seconds (0 = no purging) |
 | vaultwarden.icons.disableDownload | bool | `false` | Disable download of external icons (still serves from cache) |
-| vaultwarden.icons.redirectCode | int | `302` | HTTP redirect code for external icon service |
+| vaultwarden.icons.redirectCode | int | `307` | HTTP redirect code for external icon service. 301, 302, 307 or 308 |
 | vaultwarden.icons.service | string | `"internal"` | Icon download service @default internal @enum internal;bitwarden;duckduckgo;google |
 | vaultwarden.invitationExpiration | int | `120` | Number of hours after which invitation tokens expire |
 | vaultwarden.log.file | string | `""` | Log to file (file path) |
 | vaultwarden.log.level | string | `""` | Log level @default "" @enum trace;debug;info;warn;error;off |
 | vaultwarden.log.timeFormat | string | `""` | Log timestamp format (chrono strftime format) |
 | vaultwarden.orgCreationUsers | string | `"all"` | Restrict creation of orgs. Options: 'all', 'none' or comma-separated list of users |
+| vaultwarden.orgCustomRoles | bool | `false` | Enable the Custom member role with granular permissions for organizations (experimental) |
 | vaultwarden.orgEvents | bool | `false` | Enable organization event logging |
 | vaultwarden.orgEventsRetention | string | `""` | Organization event retention in days. Empty to not delete |
+| vaultwarden.orgGroups | bool | `false` | Enable organization groups |
+| vaultwarden.orgRequireSingleOrgForRecovery | bool | `true` | Require the Single Organization policy before an organization can enable the Account Recovery policy |
 | vaultwarden.passwordHintsAllowed | bool | `true` | Allow users to set password hints |
 | vaultwarden.push.enabled | bool | `false` | Enable push notifications |
 | vaultwarden.push.existingSecret | string | `""` | Use existing secret for Push. Keys: 'push-id' and 'push-key' |

@@ -119,6 +119,12 @@ spec:
             - name: EVENTS_DAYS_RETAIN
               value: {{ .Values.vaultwarden.orgEventsRetention | quote }}
             {{- end }}
+            - name: ORG_GROUPS_ENABLED
+              value: {{ .Values.vaultwarden.orgGroups | quote }}
+            - name: EXPERIMENTAL_CUSTOM_ROLES
+              value: {{ .Values.vaultwarden.orgCustomRoles | quote }}
+            - name: ENFORCE_SINGLE_ORG_WITH_RESET_PW_POLICY
+              value: {{ .Values.vaultwarden.orgRequireSingleOrgForRecovery | quote }}
             - name: EMAIL_CHANGE_ALLOWED
               value: {{ .Values.vaultwarden.emailChangeAllowed | quote }}
             {{- if .Values.vaultwarden.extraEnv }}

@@ -14,7 +14,7 @@ tests:
           value: 1
       - equal:
           path: spec.template.spec.containers[0].image
-          value: vaultwarden/server:1.37.2
+          value: vaultwarden/server:1.38.0
 
   - it: should set custom replica count
     set:
@@ -31,6 +31,54 @@ tests:
       - equal:
           path: spec.template.spec.containers[0].image
           value: vaultwarden/server:1.30.0
+
+  - it: should set organization defaults
+    asserts:
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: ORG_GROUPS_ENABLED
+            value: "false"
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: EXPERIMENTAL_CUSTOM_ROLES
+            value: "false"
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: ENFORCE_SINGLE_ORG_WITH_RESET_PW_POLICY
+            value: "true"
+
+  - it: should set custom organization options
+    set:
+      vaultwarden.orgGroups: true
+      vaultwarden.orgCustomRoles: true
+      vaultwarden.orgRequireSingleOrgForRecovery: false
+    asserts:
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: ORG_GROUPS_ENABLED
+            value: "true"
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: EXPERIMENTAL_CUSTOM_ROLES
+            value: "true"
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: ENFORCE_SINGLE_ORG_WITH_RESET_PW_POLICY
+            value: "false"
+
+  - it: should redirect icons with 307 by default
+    asserts:
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: ICON_REDIRECT_CODE
+            value: "307"
 
   - it: should configure sqlite database by default
     asserts:
